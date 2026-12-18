@@ -4,9 +4,7 @@ Guidance for Claude Code when working in this repository.
 
 ## What this is
 
-Two NuGet packages released together from one tag, extracted from Lighthouse's paging code
-(`lighthouse-api/src/Common`: `Lighthouse.Common.Core/Paging`, `Lighthouse.Common.API/Models`,
-`Lighthouse.Common.Infrastructure/Database/Extensions/QueryableExtensions.cs`):
+Two NuGet packages released together from one tag, extracted from a real project's paging code:
 
 - `src/Hlibz.Paging`: `PagingParams` (page from 1, default page size 100, `All`, `Skip` capped
   so a huge page can't overflow), `SortingParam`/`SortingParams`, `[Sortable]`,
@@ -57,10 +55,10 @@ Two NuGet packages released together from one tag, extracted from Lighthouse's p
 
 Query binding (`page`, `per_page`, `sort` on a base query class) deliberately isn't a package:
 its parameter names, maximum page size and 400 mapping are each API's own conventions, and
-Lighthouse keeps its `BaseGetQuery`, exception middleware and OpenAPI transformers. Add an
+the app it came from keeps its `BaseGetQuery`, exception middleware and OpenAPI transformers. Add an
 AspNetCore package only when a second API shows what is shared.
 
-Changes Lighthouse feels: `BaseGetQuery.GetSortingParams` calls
+Changes the app it came from feels: `BaseGetQuery.GetSortingParams` calls
 `SortableDto.For<TDto>().TryParse(Sort, JsonNamingPolicy.SnakeCaseLower, ...)`;
 `SortableQueryValidator.ValidateAll` becomes `SortableDto.ValidateAll`; `sort=name` (no
 direction) is ascending; parsed keys name C# properties, not snake_case.
